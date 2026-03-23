@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com https://code.jquery.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://code.jquery.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://code.jquery.com; img-src 'self' data: content:; connect-src 'self' http://localhost:8000">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <!-- <link rel="stylesheet" href="css/index.css"> -->
+        <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+        <script src="js/index.js"></script>
+        <script src="cordova.js"></script>
+        <title>ContacTel</title>
+    </head>
+    <body>
+        
+            <div id="homePage" data-role="page" class="page">
+                <div data-role="header">
+                    <h2>ContacTel</h2>
+                </div>
+                <div data-role="main" class="ui-content">
+                    <a href="#addPage" data-role="button" data-icon="plus">Ajouter un contact</a>
+                    <ul id="contactList" data-role="listview" data-inset="true" data-filter="true" data-filter-placeholder="Rechercher un contact">
+                        <li>Chargement des contacts...</li>
+                    </ul>
+                </div>
+                <div data-role="footer">
+                    <p>MGLSI &copy; 2026</p>
+                </div>
+
+            </div>
+
+           
+            <div id="addPage" data-role="page" class="page">
+                <div data-role="header">
+                    <a href="#homePage" data-icon="back" data-iconpos="notext">Retour</a>
+                    <h2>Nouveau Contact</h2>
+                </div>
+                <div data-role="main" class="ui-content">
+                    <form id="addContact">
+                        <label for="prenom">Prénom:</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Entrez le prénom" required>
+                        
+                        <label for="nom">Nom:</label>
+                        <input type="text" id="nom" name="nom" placeholder="Entrez le nom" required>
+                        
+                        <label for="telephone">Téléphone:</label>
+                        <input type="tel" id="telephone" name="telephone" placeholder="Entrez le numéro" required>
+                        
+                        <button type="submit" data-role="button" data-icon="check">Enregistrer</button>
+                    </form>
+                </div>
+                <div data-role="footer">
+                    <p>MGLSI &copy; 2026</p>
+                </div>
+            </div>
+
+            <div id="profilPage" data-role="page" class="page">
+                <div data-role="header">
+                    <a href="#homePage" data-icon="home" data-iconpos="notext"></a>
+                    <h2>Détail</h2>
+                </div>
+                <div data-role="main" class="ui-content">
+                    
+                </div>
+                <div data-role="footer">
+                    <p>MGLSI &copy; 2026</p>
+                </div>
+            </div>
+
+            
+            <div id="editPage" data-role="page" class="page">
+                <div data-role="header">
+                    <a href="#profilPage" data-icon="back" data-iconpos="notext">Retour</a>
+                    <h2>Modifier Contact</h2>
+                </div>
+                <div data-role="main" class="ui-content">
+                    <form id="editContact">
+                        <input type="hidden" id="editIndex">
+                        
+                        <label for="editPrenom">Prénom:</label>
+                        <input type="text" id="editPrenom" name="editPrenom" placeholder="Entrez le prénom" required>
+                        
+                        <label for="editNom">Nom:</label>
+                        <input type="text" id="editNom" name="editNom" placeholder="Entrez le nom" required>
+                        
+                        <label for="editTelephone">Téléphone:</label>
+                        <input type="tel" id="editTelephone" name="editTelephone" placeholder="Entrez le numéro" required>
+                        
+                        <button type="submit" data-role="button" data-icon="check">Mettre à jour</button>
+                    </form>
+                </div>
+                <div data-role="footer">
+                    <p>MGLSI &copy; 2026</p>
+                </div>
+            </div>
+    </body>
+</html>
